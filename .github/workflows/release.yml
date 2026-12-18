@@ -1,0 +1,24 @@
+name: Build MRBA Release ZIP
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code auschecken
+        uses: actions/checkout@v4
+
+      - name: Saubere mrba.zip bauen
+        run: git archive --format=zip --prefix=mrba/ HEAD -o mrba.zip
+
+      - name: mrba.zip an das Release anhängen
+        uses: softprops/action-gh-release@v2
+        with:
+          files: mrba.zip
+          
