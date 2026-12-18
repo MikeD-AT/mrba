@@ -13,9 +13,9 @@ Die Abarbeitung der Regeln erfolgt in der Reihenfolge wie angezeigt und wird nac
 
 Beispiel:
 
-    Gast    -    anmelden    erlaubt
+    Gast    0    anmelden    erlaubt
     *       *    anmelden    verboten
-    Gast    -    abmelden    verboten
+    Gast    0    abmelden    verboten
 
 - Nur unangemeldete "Benutzer" sehen die Seite "..../anmelden" und den dazu gehörenden Menü-Eintrag
 - Unangemeldete "Benutzer" sehen die Seite "..../abmelden" und den dazu gehörenden Menü-Eintrag nicht
