@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       MRBA - Mike's Role Based Access
  * Description:       Datenbankbasierte, regelgesteuerte Zugriffs- und Menüverwaltung (First-Match-Wins).
- * Version:           1.0.0
+ * Version:           1.0.1
  * Author:            Mike Dauda, Laxenburg, Österreich
  * Update URI:        https://github.com
  * Text Domain:       mrba
