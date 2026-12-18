@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Plugin-Konstanten definieren
-define( 'MRBA_VERSION', '1.0.0' );
+define( 'MRBA_VERSION', '1.0.1' );
 define( 'MRBA_PATH', plugin_dir_path( __FILE__ ) );
 define( 'MRBA_URL', plugin_dir_url( __FILE__ ) );
 
