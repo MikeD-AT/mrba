@@ -2,9 +2,9 @@
 /**
  * Plugin Name:       MRBA - Mike's Role Based Access
  * Description:       Datenbankbasierte, regelgesteuerte Zugriffs- und Menüverwaltung (First-Match-Wins).
- * Version:           1.0.1
+ * Version:           1.0.2
  * Author:            Mike Dauda, Laxenburg, Österreich
- * Update URI:        https://github.com
+ * Update URI:        https://github.com/MikeD-AT/mrba
  * Text Domain:       mrba
  */
 
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Plugin-Konstanten definieren
-define( 'MRBA_VERSION', '1.0.1' );
+define( 'MRBA_VERSION', '1.0.2' );
 define( 'MRBA_PATH', plugin_dir_path( __FILE__ ) );
 define( 'MRBA_URL', plugin_dir_url( __FILE__ ) );
 
@@ -42,10 +42,13 @@ add_filter( 'update_plugins_github.com', function( $update, array $plugin_data, 
 		return $update;
 	}
 
-	$repo = 'MikeD-AT/mrba';
-	$response = wp_remote_get( "https://github.com{$repo}/releases/latest", [
-		'timeout' => 5,
-		'headers' => [ 'User-Agent' => 'WordPress-MRBA-Updater' ],
+	$repo    = 'MikeD-AT/mrba'; // <--- Hier deinen GitHub-Usernamen eintragen!
+	$api_url = 'https://api.github.com/repos/' . $repo . '/releases/latest';
+
+	$response = wp_remote_get( $api_url, [
+		'timeout'   => 10,
+		'sslverify' => false,
+		'headers'   => [ 'User-Agent' => 'WordPress-MRBA-Updater' ],
 	] );
 
 	if ( is_wp_error( $response ) || 200 !== wp_remote_retrieve_response_code( $response ) ) {
@@ -63,6 +66,7 @@ add_filter( 'update_plugins_github.com', function( $update, array $plugin_data, 
 			'version' => $latest_version,
 			'url'     => $release->html_url,
 			'package' => $download_url,
+			'tested'  => get_bloginfo( 'version' )
 		];
 	}
 
